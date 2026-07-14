@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爆款内容档案馆 - 钉钉00后</title>
+    <style>
+        :root {
+            --bg: #faf9f7;
+            --ink: #2c2c2c;
+            --muted: #68645d;
+            --gold: #c9a96e;
+            --rose: #d4a5a5;
+            --blue: #7b8ec8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 16% 12%, rgba(201,169,110,0.16), transparent 32%),
+                radial-gradient(circle at 84% 22%, rgba(123,142,200,0.14), transparent 34%),
+                linear-gradient(180deg, var(--bg), #eee8db);
+            line-height: 1.6;
+        }
+        .page { width: min(1160px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
+        nav { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 54px; }
+        nav a { color: var(--ink); text-decoration: none; font-weight: 900; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 18px; }
+        header { min-height: 38vh; display: grid; align-items: center; }
+        h1 {
+            display: inline-block;
+            font-size: clamp(2.6rem, 7vw, 5.6rem);
+            line-height: 0.98;
+            margin-bottom: 0;
+            background: linear-gradient(135deg, #2c2c2c 0%, var(--gold) 48%, var(--rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 18px 30px rgba(201,169,110,0.18));
+            position: relative;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: -14px;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--rose), transparent);
+            box-shadow: 0 0 18px rgba(201,169,110,0.34);
+        }
+        .lead { max-width: 720px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); }
+        .archive { display: grid; gap: 34px; }
+        .series {
+            padding: 26px;
+            border-radius: 22px;
+            border: 1px solid rgba(255,255,255,0.62);
+            background: rgba(255,255,255,0.58);
+            box-shadow: 0 18px 46px rgba(44,44,44,0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .series h2 { font-size: 1.55rem; margin-bottom: 16px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+        .card {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #fff;
+            color: var(--ink);
+            text-decoration: none;
+            box-shadow: 0 10px 24px rgba(44,44,44,0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(201,169,110,0.2); }
+        .card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+        .body { padding: 14px; }
+        .body h3 { font-size: 0.98rem; line-height: 1.42; margin-bottom: 10px; }
+        .meta { color: var(--muted); font-size: 0.8rem; font-weight: 800; }
+        @media (max-width: 700px) {
+            .page { width: min(100% - 24px, 1160px); padding-bottom: 34px; }
+            nav { align-items: flex-start; flex-direction: column; margin-bottom: 30px; }
+            header { min-height: auto; padding: 28px 0; }
+            .series { padding: 18px; }
+            .grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+            .card { flex: 0 0 72%; scroll-snap-align: start; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <nav>
+            <a href="index.html">钉钉00后</a>
+            <div class="nav-links">
+                <a href="tools.html">钉钉00后工具箱</a>
+                <a href="wishes.html">00后许愿墙</a>
+            </div>
+        </nav>
+        <header>
+            <div>
+                <h1>爆款内容档案馆</h1>
+            </div>
+        </header>
+        <section class="archive">
+            <div class="series">
+                <h2>00后搞钱 TIPS</h2>
+                <div class="grid">
+                    <a class="card" href="https://www.xiaohongshu.com/explore/6a150f91000000003503179e?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPM5u5nNAeP2PNBHDNA3iweP-4zAZRl6oKJBfrbhksAA_888_1136.png" alt="电商主图"><div class="body"><h3>5分钟用AI搞定一套爆款电商主图</h3><div class="meta">小红书 · 电商主图</div></div></a>
+                    <a class="card" href="https://www.xiaohongshu.com/explore/69e9e2b60000000012012808?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPM4zf7Lj0_2PNBMLNA4iwhnEmm1z3AucKJBfrbhksAg_904_1218.png" alt="AI网页"><div class="body"><h3>一个人+AI，10分钟搭建能赚钱的网页</h3><div class="meta">小红书 · 网页实验</div></div></a>
+                    <a class="card" href="https://www.xiaohongshu.com/explore/6a0afe880000000006037c9b?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPM5xvgvESv2PNA7TNAsqwSJd9WoY7DasKJBfrblxnAg_714_948.png" alt="AI海报"><div class="body"><h3>普通人怎么用AI做高质量海报</h3><div class="meta">小红书 · 海报设计</div></div></a>
+                </div>
+            </div>
+            <div class="series">
+                <h2>探访 AI 行业改变</h2>
+                <div class="grid">
+                    <a class="card" href="https://www.xiaohongshu.com/explore/6a463a6d000000002003b963?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPD4Dh0jHDb2PNA9zNAuiw6XVjLfTNQZgKJBfrblxnAA_744_988.png" alt="AI消费电子"><div class="body"><h3>探访AI带来的行业改变——消费电子</h3><div class="meta">探访 · 消费电子</div></div></a>
+                    <a class="card" href="https://www.xiaohongshu.com/explore/697d858b0000000028022aea?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPM3-PI46W2oPNA9TNAuKw0lbKvB03VYEKJCRrhgaBAA_738_980.png" alt="AI顾家家居"><div class="body"><h3>探访AI带来的行业改变——AI顾家家居</h3><div class="meta">探访 · 家居</div></div></a>
+                    <a class="card" href="https://www.xiaohongshu.com/explore/684be66e000000002002ab6b?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPD25niffVz8PNBHbNA0qwq9TDifDWgNEKJBwS7HmHAg_842_1142.png" alt="新人变销冠"><div class="body"><h3>新人变销冠，做线下店的一手经验！</h3><div class="meta">探访 · 线下门店</div></div></a>
+                </div>
+            </div>
+            <div class="series">
+                <h2>职场 AI 实测</h2>
+                <div class="grid">
+                    <a class="card" href="https://www.xiaohongshu.com/explore/69539ad1000000001e03424e?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPM58bc7LAUgPNA9bNAt6wfEPxlqgKdN8KJCR2QVlrAA_734_982.png" alt="职场AI神器"><div class="body"><h3>职场必备AI神器？噱头还是硬实力</h3><div class="meta">实测 · 职场工具</div></div></a>
+                    <a class="card" href="https://www.xiaohongshu.com/explore/69379167000000001f004304?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPM4JBcfOvEGPNBDbNAyqwLk_wb1MPDRMKJBfuNvBrAA_810_1078.png" alt="职场开挂"><div class="body"><h3>职场开挂，从这张卡开始</h3><div class="meta">实测 · 效率工具</div></div></a>
+                    <a class="card" href="https://www.xiaohongshu.com/explore/69621b1e000000001a0335eb?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPM4eoyXMPkePNAwDNAjiwZ0wcL8SOyuMKJCch6Uj2AA_568_768.png" alt="AI自由"><div class="body"><h3>2026终于AI自由了！没用过的小伙伴快来试试</h3><div class="meta">实测 · AI自由</div></div></a>
+                </div>
+            </div>
+            <div class="series">
+                <h2>00后求职</h2>
+                <div class="grid">
+                    <a class="card" href="https://www.xiaohongshu.com/explore/68b3fcb6000000001c013dd6?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPD22OK34vb2PNAujNAi6wqN0h6Bq5v_IKJBfrbhksAQ_558_744.png" alt="面试经验"><div class="body"><h3>几十次成功面试的经验分享</h3><div class="meta">求职 · 面试经验</div></div></a>
+                    <a class="card" href="https://www.xiaohongshu.com/explore/6a4f879000000000210080ff?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPD3B39J7mr2PNAvLNAiqwK9dQPxPaGVAKJBfrblxnAw_554_754.png" alt="求职实验"><div class="body"><h3>二本毕业在一线城市能拿多少薪资</h3><div class="meta">求职 · 城市实验</div></div></a>
+                    <a class="card" href="https://www.xiaohongshu.com/explore/67dd4d81000000001c03e41b?xsec_source=pc_user" target="_blank"><img src="https://down.dingtalk.com/media/lQLPM5qGM_vFrsPNBFLNAziwQO6lUtVhHHAKJBwS7HmHAA_824_1106.png" alt="金三银四求职"><div class="body"><h3>面试千万不要太老实，年薪50w都是这么面的</h3><div class="meta">求职 · 面试表达</div></div></a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>00后许愿墙 - 钉钉00后</title>
+    <style>
+        :root {
+            --gold: #c9a96e;
+            --rose: #d4a5a5;
+            --blue: #7b8ec8;
+            --ink: #f7f3ea;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background:
+                radial-gradient(circle at 50% 10%, rgba(255,255,255,0.18), transparent 24%),
+                radial-gradient(circle at 18% 22%, rgba(201,169,110,0.24), transparent 32%),
+                radial-gradient(circle at 84% 76%, rgba(123,142,200,0.24), transparent 36%),
+                linear-gradient(135deg, #080a17 0%, #171c34 48%, #2d2030 100%);
+        }
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle, rgba(255,255,255,0.82) 0 1px, transparent 1.8px),
+                radial-gradient(circle, rgba(201,169,110,0.56) 0 1px, transparent 1.8px);
+            background-size: 86px 86px, 138px 138px;
+            opacity: 0.34;
+            animation: stars 28s linear infinite;
+        }
+        body::after { filter: blur(1px); opacity: 0.18; animation-duration: 42s; animation-direction: reverse; }
+        @keyframes stars { to { background-position: 86px 86px, 138px 138px; } }
+        .page {
+            position: relative;
+            z-index: 1;
+            width: min(1100px, calc(100% - 32px));
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 28px 0 44px;
+            display: grid;
+            grid-template-rows: auto auto 1fr;
+            gap: 20px;
+        }
+        nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+        nav a { color: var(--ink); text-decoration: none; font-weight: 900; }
+        .hero { padding-top: 20px; text-align: center; }
+        h1 {
+            display: inline-block;
+            font-size: clamp(2.6rem, 7vw, 5.7rem);
+            line-height: 0.96;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 0%, #f6dfaa 46%, #d4a5a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 18px 34px rgba(201,169,110,0.28));
+            position: relative;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: -14px;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--rose), transparent);
+            box-shadow: 0 0 22px rgba(255,246,204,0.38);
+        }
+        .lead { color: rgba(255,255,255,0.72); font-size: clamp(0.88rem, 1.35vw, 1rem); margin-top: 10px; }
+        .controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+        .tab, .open-form {
+            min-height: 42px;
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 999px;
+            padding: 10px 18px;
+            color: #fff;
+            background: rgba(255,255,255,0.12);
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .tab.active, .open-form { background: linear-gradient(135deg, var(--gold), var(--rose)); }
+        .wish-screen {
+            height: min(58vh, 560px);
+            min-height: 360px;
+            overflow: hidden;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255,255,255,0.18), transparent 32%),
+                linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+            box-shadow: inset 0 0 90px rgba(0,0,0,0.28), 0 26px 70px rgba(0,0,0,0.32);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+        }
+        .wish-track {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 32px clamp(16px, 5vw, 68px);
+            animation: roll 36s linear infinite;
+        }
+        .wish-screen:hover .wish-track { animation-play-state: paused; }
+        @keyframes roll { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+        .wish-note {
+            position: relative;
+            padding: 18px 20px 18px 54px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.92);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.16);
+        }
+        .wish-note::before {
+            content: '';
+            position: absolute;
+            left: 22px;
+            top: 24px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 18px rgba(201,169,110,0.86);
+        }
+        .author { margin-top: 8px; color: rgba(255,255,255,0.58); font-weight: 800; font-size: 0.86rem; }
+        dialog {
+            width: min(520px, calc(100% - 28px));
+            border: 0;
+            border-radius: 22px;
+            padding: 24px;
+            margin: auto;
+            color: #2c2c2c;
+            background: rgba(255,255,255,0.92);
+            box-shadow: 0 30px 90px rgba(0,0,0,0.38);
+        }
+        dialog::backdrop { background: rgba(6,8,18,0.72); backdrop-filter: blur(8px); }
+        form { display: grid; gap: 12px; margin-top: 16px; }
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid rgba(201,169,110,0.38);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font: inherit;
+            background: rgba(255,255,255,0.72);
+        }
+        .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .form-actions button {
+            min-height: 42px;
+            border: 0;
+            border-radius: 14px;
+            font: inherit;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .submit { color: #fff; background: linear-gradient(135deg, var(--gold), var(--rose)); }
+        .cancel { background: #eee8db; color: #2c2c2c; }
+        @media (max-width: 700px) {
+            .page { width: min(100% - 24px, 1100px); padding-bottom: 28px; gap: 20px; }
+            .hero { padding-top: 20px; }
+            .controls { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; }
+            .tab, .open-form { flex: 0 0 auto; }
+            .wish-screen { min-height: 430px; height: 52vh; border-radius: 22px; }
+            .wish-track { padding: 26px 14px; }
+            .wish-note { padding: 15px 14px 15px 42px; font-size: 0.9rem; }
+            .wish-note::before { left: 18px; top: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <nav>
+            <a href="index.html">钉钉00后</a>
+            <a href="tools.html">钉钉00后工具箱</a>
+        </nav>
+        <section class="hero">
+            <h1>00后许愿墙</h1>
+            <p class="lead">分个区聊聊，钉钉00后们来留言~</p>
+            <div class="controls">
+                <button class="tab active" data-filter="all">最新留言</button>
+                <button class="tab" data-filter="praise">夸夸</button>
+                <button class="tab" data-filter="question">提问</button>
+                <button class="tab" data-filter="chat">闲聊</button>
+                <button class="tab" data-filter="wish">愿望</button>
+                <button class="open-form" id="openWish">发布愿望</button>
+            </div>
+        </section>
+        <section class="wish-screen" id="wishScreen" aria-label="滚动许愿墙"></section>
+    </main>
+    <dialog id="wishDialog">
+        <h2>发布一条星空留言</h2>
+        <form id="wishForm">
+            <input id="wishAuthor" placeholder="你的昵称" required maxlength="20">
+            <select id="wishCategory">
+                <option value="wish">愿望区</option>
+                <option value="praise">夸夸区</option>
+                <option value="question">提问区</option>
+                <option value="chat">闲聊区</option>
+            </select>
+            <textarea id="wishContent" rows="4" placeholder="写下你的愿望或留言..." required maxlength="200"></textarea>
+            <div class="form-actions">
+                <button type="button" class="cancel" id="closeWish">取消</button>
+                <button type="submit" class="submit">送上星空</button>
+            </div>
+        </form>
+    </dialog>
+    <script>
+        var storageKey = 'dingding00-after-wishes';
+        var activeFilter = 'all';
+        var defaults = [
+            { author: '职场小白A', content: '关注很久了，每次看你的视频都能学到新东西！期待更多AI工具测评～', category: 'praise' },
+            { author: '打工人B', content: '那个AI会议纪要Skill什么时候上线呀？等不及了！', category: 'question' },
+            { author: '加班狗H', content: '能不能出一期AI写周报的教程？', category: 'question' },
+            { author: '许愿打工人', content: '希望今年找到更适合自己的工作，也把AI真正用起来。', category: 'wish' }
+        ];
+        function escapeHtml(text) {
+            var div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        function readSaved() {
+            try {
+                var saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                return Array.isArray(saved) ? saved : [];
+            } catch (err) {
+                return [];
+            }
+        }
+        function save(messages) {
+            try { localStorage.setItem(storageKey, JSON.stringify(messages.slice(0, 80))); } catch (err) {}
+        }
+        function render() {
+            var screen = document.getElementById('wishScreen');
+            var messages = readSaved().concat(defaults).filter(function(item) {
+                return activeFilter === 'all' || item.category === activeFilter;
+            });
+            if (!messages.length) messages = [{ author: '钉钉00后', content: '这里还在等第一条愿望出现。', category: activeFilter }];
+            var track = document.createElement('div');
+            track.className = 'wish-track';
+            track.style.animationDuration = Math.max(24, messages.length * 5) + 's';
+            messages.concat(messages).forEach(function(item) {
+                var note = document.createElement('article');
+                note.className = 'wish-note';
+                note.innerHTML = '<div>' + escapeHtml(item.content) + '</div><div class="author">— ' + escapeHtml(item.author) + '</div>';
+                track.appendChild(note);
+            });
+            screen.innerHTML = '';
+            screen.appendChild(track);
+        }
+        document.querySelectorAll('.tab').forEach(function(button) {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(function(item) { item.classList.remove('active'); });
+                button.classList.add('active');
+                activeFilter = button.dataset.filter;
+                render();
+            });
+        });
+        var dialog = document.getElementById('wishDialog');
+        document.getElementById('openWish').addEventListener('click', function() { dialog.showModal(); });
+        document.getElementById('closeWish').addEventListener('click', function() { dialog.close(); });
+        document.getElementById('wishForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var author = document.getElementById('wishAuthor').value.trim();
+            var content = document.getElementById('wishContent').value.trim();
+            var category = document.getElementById('wishCategory').value;
+            if (!author || !content) return;
+            var saved = readSaved();
+            saved.unshift({ author: author, content: content, category: category, createdAt: new Date().toISOString() });
+            save(saved);
+            event.target.reset();
+            activeFilter = 'all';
+            document.querySelectorAll('.tab').forEach(function(item) { item.classList.toggle('active', item.dataset.filter === 'all'); });
+            dialog.close();
+            render();
+        });
+        render();
+    </script>
+</body>
+</html>

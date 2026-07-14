@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>钉钉00后工具箱 - 钉钉00后</title>
+    <style>
+        :root {
+            --bg: #f7f4ec;
+            --ink: #2c2c2c;
+            --muted: #68645d;
+            --gold: #c9a96e;
+            --rose: #d4a5a5;
+            --blue: #7b8ec8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 14% 10%, rgba(201,169,110,0.18), transparent 30%),
+                radial-gradient(circle at 86% 18%, rgba(123,142,200,0.16), transparent 34%),
+                linear-gradient(180deg, #fbfaf7, var(--bg));
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .page { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
+        header {
+            min-height: 42vh;
+            display: grid;
+            align-items: center;
+            padding: 54px 0 32px;
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 48px; }
+        nav a { color: var(--ink); text-decoration: none; font-weight: 800; }
+        .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        h1 {
+            display: inline-block;
+            font-size: clamp(2.6rem, 7vw, 5.6rem);
+            line-height: 0.98;
+            margin-bottom: 0;
+            background: linear-gradient(135deg, #2c2c2c 0%, var(--gold) 48%, var(--rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 18px 30px rgba(201,169,110,0.18));
+            position: relative;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: -14px;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--rose), transparent);
+            box-shadow: 0 0 18px rgba(201,169,110,0.34);
+        }
+        .lead { max-width: 680px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.25rem); }
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .tool-card {
+            min-height: 250px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 18px;
+            padding: 24px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.66);
+            border: 1px solid rgba(255,255,255,0.72);
+            box-shadow: 0 18px 46px rgba(44,44,44,0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .tool-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+        .icon { font-size: 2.2rem; }
+        .status {
+            padding: 6px 11px;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            font-size: 0.78rem;
+            font-weight: 900;
+        }
+        .tool-card h2 { font-size: 1.28rem; margin-bottom: 8px; }
+        .tool-card p { color: var(--muted); }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(201,169,110,0.12);
+            color: #856b39;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+        @media (max-width: 700px) {
+            .page { width: min(100% - 24px, 1120px); padding-bottom: 34px; }
+            nav { align-items: flex-start; flex-direction: column; margin-bottom: 30px; }
+            header { min-height: auto; padding: 34px 0; }
+            .tool-card { min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <nav>
+            <a href="index.html">钉钉00后</a>
+            <div class="nav-links">
+                <a href="content.html">爆款内容档案馆</a>
+                <a href="wishes.html">00后许愿墙</a>
+            </div>
+        </nav>
+        <header>
+            <div>
+                <h1>钉钉00后工具箱</h1>
+            </div>
+        </header>
+        <section class="tool-grid" aria-label="工具分类">
+            <article class="tool-card">
+                <div class="tool-top"><span class="icon">🤖</span><span class="status">即将上线</span></div>
+                <div><h2>会议纪要生成器</h2><p>自动提炼会议核心观点、争议问题、负责人和下一步任务。</p></div>
+                <div class="chips"><span class="chip">Skill</span><span class="chip">会议</span><span class="chip">职场效率</span></div>
+            </article>
+            <article class="tool-card">
+                <div class="tool-top"><span class="icon">📝</span><span class="status">即将上线</span></div>
+                <div><h2>AI 周报模板</h2><p>把流水账改成有重点、有结果、有风险提示的周报表达。</p></div>
+                <div class="chips"><span class="chip">模板</span><span class="chip">周报</span><span class="chip">新人友好</span></div>
+            </article>
+            <article class="tool-card">
+                <div class="tool-top"><span class="icon">🎓</span><span class="status">即将上线</span></div>
+                <div><h2>简历优化助手</h2><p>按岗位 JD 改写项目经历，突出结果、动作和匹配度。</p></div>
+                <div class="chips"><span class="chip">求职</span><span class="chip">简历</span><span class="chip">面试</span></div>
+            </article>
+            <article class="tool-card">
+                <div class="tool-top"><span class="icon">🎨</span><span class="status">即将上线</span></div>
+                <div><h2>AI 海报设计助手</h2><p>从一句需求开始生成海报方向、文案和画面提示词。</p></div>
+                <div class="chips"><span class="chip">海报</span><span class="chip">设计</span><span class="chip">营销</span></div>
+            </article>
+            <article class="tool-card">
+                <div class="tool-top"><span class="icon">🛒</span><span class="status">即将上线</span></div>
+                <div><h2>电商主图提示词</h2><p>适配爆款主图、卖点图、详情页头图的提示词框架。</p></div>
+                <div class="chips"><span class="chip">电商</span><span class="chip">主图</span><span class="chip">搞钱 TIPS</span></div>
+            </article>
+            <article class="tool-card">
+                <div class="tool-top"><span class="icon">🎬</span><span class="status">即将上线</span></div>
+                <div><h2>脚本生成器</h2><p>把选题拆成开头钩子、结构、转折和结尾 CTA。</p></div>
+                <div class="chips"><span class="chip">短视频</span><span class="chip">脚本</span><span class="chip">内容创作</span></div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
